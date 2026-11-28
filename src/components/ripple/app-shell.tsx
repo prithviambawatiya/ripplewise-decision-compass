@@ -101,12 +101,12 @@ function GlobalSearch() {
   }, []);
   return (
     <>
-      <button onClick={() => setOpen(true)} aria-label="Search"
-        className="flex h-9 w-full max-w-sm items-center gap-2 rounded-md border border-border bg-card/60 px-3 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground">
+      <Button variant="outline" onClick={() => setOpen(true)} aria-label="Search"
+        className="h-9 min-w-0 w-full max-w-sm justify-start gap-2 bg-card/60 px-3 text-sm text-muted-foreground hover:border-primary/40 hover:text-foreground">
         <Search className="size-4 shrink-0" />
         <span className="truncate">Search decisions, actions, teams…</span>
         <kbd className="ml-auto hidden rounded border border-border px-1.5 font-mono text-[10px] sm:block">⌘K</kbd>
-      </button>
+      </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Search decisions, actions, pages…" />
         <CommandList>

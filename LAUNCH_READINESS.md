@@ -18,3 +18,11 @@
 - Operations: publish the new version, verify live email/social login, and establish backup, support and incident procedures.
 
 Do not market the app as production-certified or fully sale-ready solely because Cloud persistence is connected.
+
+## Verification — November 28, 2026
+- Preview build passes; all seven existing regression tests pass.
+- Temporary test account: profile name and organization save and read back after reload.
+- Decision creation, analysis, approval, seven generated actions, status persistence, reversal, and recovery flags verified in the running app.
+- All workspace pages and the eight-node Ripple Map load without browser page errors.
+- Mobile settings and saved-decision search verified; sign-out blocks protected actions.
+- Owner-only database read policies inspected. Cross-account penetration testing and hosted email/social sign-in remain unverified.
