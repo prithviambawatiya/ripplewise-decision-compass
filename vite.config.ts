@@ -13,7 +13,7 @@ export default defineConfig({
   vite: {
     // Pre-bundle heavy deps up front so late discovery doesn't reload with a second React copy.
     optimizeDeps: {
-      include: ["@xyflow/react", "recharts", "framer-motion", "cmdk", "sonner", "@radix-ui/react-dialog", "@radix-ui/react-popover", "@radix-ui/react-checkbox", "@radix-ui/react-label", "@radix-ui/react-tooltip", "@radix-ui/react-separator", "@radix-ui/react-slot", "lucide-react"],
+      include: ["@supabase/supabase-js", "@lovable.dev/cloud-auth-js", "@lovable.dev/cloud-auth-js/react", "@xyflow/react", "recharts", "framer-motion", "cmdk", "sonner", "@radix-ui/react-dialog", "@radix-ui/react-popover", "@radix-ui/react-checkbox", "@radix-ui/react-label", "@radix-ui/react-tooltip", "@radix-ui/react-separator", "@radix-ui/react-slot", "lucide-react"],
     },
   },
   tanstackStart: {

@@ -9,7 +9,7 @@ import { DemoBadge, EmptyState, PageHeader, Panel, StatusPill, fmtTime } from "@
 import { useRipple } from "@/lib/ripple/store";
 import type { Action, HistoryKind } from "@/lib/ripple/types";
 
-export const Route = createFileRoute("/history")({
+export const Route = createFileRoute("/_authenticated/history")({
   head: () => ({
     meta: [
       { title: "Decision History — Ripple OS" },
@@ -39,7 +39,7 @@ function recovery(a: Action) {
 }
 
 function HistoryPage() {
-  const { history, decisions, actions, reverse } = useRipple();
+  const { history, decisions, actions, reverse, busy } = useRipple();
   const [filter, setFilter] = useState("All");
   const [reversing, setReversing] = useState<string | null>(null);
   const [keep, setKeep] = useState<string[]>([]);
@@ -99,7 +99,7 @@ function HistoryPage() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>Reverse “{target?.title}”</DialogTitle>
-            <DialogDescription>Ripple OS identified {linked.length} linked actions. Unchecked actions are flagged “Needs Review” and only their owners are notified.</DialogDescription>
+            <DialogDescription>Ripple OS identified {linked.length} linked actions. Unchecked actions are flagged “Needs Review” for review; no emails are sent.</DialogDescription>
           </DialogHeader>
           <ul className="max-h-80 space-y-2 overflow-auto">
             {linked.map((a) => {
@@ -119,7 +119,7 @@ function HistoryPage() {
           <p className="text-[11px] text-muted-foreground">Tick an action to keep it active despite the reversal.</p>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setReversing(null)}>Cancel</Button>
-            <Button variant="destructive" onClick={() => { if (reversing) reverse(reversing, keep); toast.success("Decision reversed", { description: `${linked.length - keep.length} actions flagged for review or recovery.` }); setReversing(null); }}>
+            <Button variant="destructive" disabled={busy} onClick={async () => { if (!reversing) return; if (await reverse(reversing, keep)) { toast.success("Decision reversed", { description: `${linked.length - keep.length} actions flagged for review or recovery.` }); setReversing(null); } }}>
               Confirm reversal
             </Button>
           </DialogFooter>

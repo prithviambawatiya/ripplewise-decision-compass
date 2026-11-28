@@ -155,3 +155,6 @@
 .react-flow__controls { box-shadow: none !important; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .react-flow__controls-button { background: var(--card) !important; border-color: var(--border) !important; fill: var(--foreground) !important; }
 .react-flow__controls-button svg { fill: var(--foreground); }
+
+:root { --google-background: #131314; --google-border: #8E918F; --google-text: #E3E3E3; }
+.google-sign-in { background: var(--google-background); border: 1px solid var(--google-border); color: var(--google-text); gap: 10px; padding-inline: 12px; font-weight: 500; }

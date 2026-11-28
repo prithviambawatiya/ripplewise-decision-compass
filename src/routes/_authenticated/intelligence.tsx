@@ -9,7 +9,7 @@ import { useRipple } from "@/lib/ripple/store";
 import { deptName } from "@/lib/ripple/org";
 import type { EvidenceKind } from "@/lib/ripple/types";
 
-export const Route = createFileRoute("/intelligence")({
+export const Route = createFileRoute("/_authenticated/intelligence")({
   head: () => ({
     meta: [
       { title: "Intelligence Center — Ripple OS" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/intelligence")({
 const tooltipStyle = { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12, color: "var(--foreground)" };
 
 function Intelligence() {
-  const { active, approve, actions } = useRipple();
+  const { active, approve, actions, busy } = useRipple();
   const a = active.analysis;
   const sevData = (["high", "medium", "low"] as const).map((s) => ({ name: s, value: a.impacts.filter((i) => i.severity === s).length }));
   const sevColor = { high: "var(--danger)", medium: "var(--warning)", low: "var(--info)" };
@@ -51,7 +51,7 @@ function Intelligence() {
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm"><Link to="/map"><Network className="size-4" />Ripple Map</Link></Button>
             {active.status === "Analyzed" && (
-              <Button size="sm" onClick={() => { approve(active.id); toast.success("Decision approved", { description: "Actions assigned only to affected stakeholders." }); }}>
+              <Button size="sm" disabled={busy} onClick={async () => { if (await approve(active.id)) toast.success("Decision approved", { description: "Actions saved for illustrative stakeholders. No emails sent." }); }}>
                 <CheckCircle2 className="size-4" />Approve & assign actions
               </Button>
             )}

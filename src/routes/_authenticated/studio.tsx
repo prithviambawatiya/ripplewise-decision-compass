@@ -9,9 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { DemoBadge, PageHeader, Panel } from "@/components/ripple/ui";
 import { CATEGORIES, DEPARTMENTS } from "@/lib/ripple/org";
 import { useRipple } from "@/lib/ripple/store";
+import { decisionSchema } from "@/lib/ripple/schemas";
 import type { Priority } from "@/lib/ripple/types";
 
-export const Route = createFileRoute("/studio")({
+export const Route = createFileRoute("/_authenticated/studio")({
   head: () => ({
     meta: [
       { title: "Decision Studio — Ripple OS" },
@@ -47,8 +48,10 @@ function Studio() {
     if (step < 0) return;
     if (step >= STEPS.length) {
       const title = form.title.trim() || form.description.trim().slice(0, 60);
-      addDecision({ ...form, title });
-      navigate({ to: "/intelligence" });
+      void addDecision({ ...form, title }).then((id) => {
+        if (id) void navigate({ to: "/intelligence" });
+        else setStep(-1);
+      });
       return;
     }
     const t = setTimeout(() => setStep((s) => s + 1), 520);
@@ -60,6 +63,8 @@ function Studio() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (form.description.trim().length < 15) { setError("Describe the decision in at least a sentence so dependencies can be traced."); return; }
+    const parsed = decisionSchema.safeParse({ ...form, title: form.title.trim() || form.description.trim().slice(0,60) });
+    if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Check your decision details."); return; }
     setError("");
     setStep(0);
   };
@@ -77,11 +82,11 @@ function Studio() {
           <div className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="title">Decision title</Label>
-              <Input id="title" value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Move product launch to December 30" className="h-10 bg-background/60" />
+              <Input id="title" maxLength={160} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Move product launch to December 30" className="h-10 bg-background/60" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="desc">Detailed description</Label>
-              <Textarea id="desc" value={form.description} onChange={(e) => set("description", e.target.value)} placeholder={EXAMPLE}
+              <Textarea id="desc" maxLength={5000} value={form.description} onChange={(e) => set("description", e.target.value)} placeholder={EXAMPLE}
                 className="min-h-48 resize-y bg-background/60 text-[15px] leading-relaxed" />
               {error && <p className="text-xs text-danger">{error}</p>}
             </div>

@@ -12,8 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { RippleProvider } from "@/lib/ripple/store";
-import { AppShell } from "@/components/ripple/app-shell";
+import { AuthProvider } from "@/lib/ripple/auth";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -130,12 +129,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <RippleProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
+      <AuthProvider>
+        <Outlet />
         <Toaster theme="dark" />
-      </RippleProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

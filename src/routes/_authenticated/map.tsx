@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 
 const RippleGraph = lazy(() => import("@/components/ripple/ripple-graph"));
 
-export const Route = createFileRoute("/map")({
+export const Route = createFileRoute("/_authenticated/map")({
   head: () => ({
     meta: [
       { title: "Ripple Map — Ripple OS" },

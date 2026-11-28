@@ -16,7 +16,7 @@ import { ORG } from "@/lib/ripple/org";
 import { fmtTime } from "./ui";
 
 const NAV = [
-  { title: "Command Center", url: "/", icon: LayoutDashboard },
+  { title: "Command Center", url: "/dashboard", icon: LayoutDashboard },
   { title: "Decision Studio", url: "/studio", icon: Sparkles },
   { title: "Ripple Map", url: "/map", icon: Network },
   { title: "Intelligence Center", url: "/intelligence", icon: Brain },
@@ -27,13 +27,16 @@ const NAV = [
 ] as const;
 
 function AppSidebar() {
+  const { profile } = useRipple();
+  const name = profile.display_name || "Workspace member";
+  const initials = name.split(" ").map(s => s[0]).slice(0,2).join("").toUpperCase();
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const path = useRouterState({ select: (r) => r.location.pathname });
   return (
     <Sidebar collapsible="icon" className="border-sidebar-border">
       <SidebarHeader className="px-3 py-4">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/dashboard" className="flex items-center gap-2.5">
           <RippleLogo className="size-8 shrink-0" />
           {!collapsed && (
             <div className="min-w-0 leading-tight">
@@ -49,7 +52,7 @@ function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {NAV.map((item) => {
-                const active = item.url === "/" ? path === "/" : path.startsWith(item.url);
+                const active = item.url === "/" ? path === "/dashboard" : path.startsWith(item.url);
                 return (
                   <SidebarMenuButton key={item.url} asChild isActive={active} tooltip={item.title}
                     className="h-9 text-[13px] text-muted-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-foreground">
@@ -68,15 +71,15 @@ function AppSidebar() {
         {!collapsed && (
           <div className="mb-2 rounded-md border border-sidebar-border bg-background/40 px-2.5 py-2">
             <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Organization</div>
-            <div className="text-xs font-medium text-foreground">{ORG.name}</div>
+            <div className="text-xs font-medium text-foreground">{profile.organization || "Private workspace"}</div>
           </div>
         )}
         <div className="flex items-center gap-2.5">
-          <div className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-primary">{ORG.user.initials}</div>
+          <div className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-primary">{initials}</div>
           {!collapsed && (
             <div className="min-w-0 leading-tight">
-              <div className="truncate text-xs font-medium text-foreground">{ORG.user.name}</div>
-              <div className="truncate text-[11px] text-muted-foreground">{ORG.user.role}</div>
+              <div className="truncate text-xs font-medium text-foreground">{name}</div>
+              <div className="truncate text-[11px] text-muted-foreground">Private account</div>
             </div>
           )}
         </div>
@@ -164,6 +167,8 @@ function Notifications() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const { profile, busy } = useRipple();
+  const initials = (profile.display_name || "Workspace member").split(" ").map(s => s[0]).slice(0,2).join("").toUpperCase();
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
@@ -176,9 +181,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Button asChild size="sm" className="hidden gap-1.5 sm:inline-flex">
                 <Link to="/studio"><Plus className="size-4" />New Decision</Link>
               </Button>
+              <span className="hidden text-[11px] text-muted-foreground md:block" role="status">{busy ? "Saving…" : "Cloud workspace"}</span>
               <Notifications />
               <Link to="/settings" aria-label="Profile" className="grid size-8 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-primary">
-                {ORG.user.initials}
+                {initials}
               </Link>
             </div>
           </header>

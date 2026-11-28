@@ -9,7 +9,7 @@ import { DEPARTMENTS, ORG } from "@/lib/ripple/org";
 import type { ActionStatus } from "@/lib/ripple/types";
 import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/actions")({
+export const Route = createFileRoute("/_authenticated/actions")({
   head: () => ({
     meta: [
       { title: "Action Center — Ripple OS" },
@@ -27,7 +27,7 @@ const STATUSES: ActionStatus[] = ["Pending", "In Progress", "Completed", "Needs 
 const sel = "h-9 rounded-md border border-input bg-card px-2 text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 function Actions() {
-  const { actions, decisions, setActionStatus } = useRipple();
+  const { actions, decisions, setActionStatus, busy, profile } = useRipple();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"All" | ActionStatus>("All");
   const [dept, setDept] = useState("All");
@@ -46,21 +46,21 @@ function Actions() {
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Action Center" title="Coordinated, accountable execution"
-        subtitle="Each stakeholder sees only the actions relevant to their team."
+        subtitle="Private account actions · department filters are illustrative, not access permissions."
         actions={<DemoBadge />} />
 
       <Panel>
         <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div className="flex items-center gap-2 text-sm">
             <Eye className="size-4 text-secondary" />
-            <span className="text-muted-foreground">Viewing as</span>
-            <select aria-label="Viewing as" className={sel} value={viewer} onChange={(e) => { setViewer(e.target.value); setDept("All"); }}>
-              <option value="admin">{ORG.user.name} — {ORG.user.role} (all teams)</option>
+            <span className="text-muted-foreground">Department preview</span>
+            <select aria-label="Department preview" className={sel} value={viewer} onChange={(e) => { setViewer(e.target.value); setDept("All"); }}>
+              <option value="admin">{profile.display_name || "Workspace member"} — all departments</option>
               {DEPARTMENTS.filter((d) => d.id !== "management").map((d) => <option key={d.id} value={d.id}>{d.lead} — {d.name} lead</option>)}
             </select>
           </div>
           <p className="text-xs text-muted-foreground">
-            {viewerDept ? `Need-to-know: ${actions.length - scoped.length} actions from other teams are hidden.` : "Administrator view: all teams visible."}
+            {viewerDept ? `Filtered: ${actions.length - scoped.length} actions from other teams are hidden.` : "All departments in your private account."}
           </p>
         </div>
       </Panel>
@@ -111,7 +111,7 @@ function Actions() {
                     <td className="max-w-44 truncate pr-3 text-xs text-muted-foreground">{decisions.find((d) => d.id === a.decisionId)?.title ?? "—"}</td>
                     <td>
                       <select aria-label={`Status for ${a.title}`} value={a.status} className={`${sel} h-8 text-xs`}
-                        onChange={(e) => { setActionStatus(a.id, e.target.value as ActionStatus); toast(`Status updated to ${e.target.value}`, { description: a.title }); }}>
+                        disabled={busy} onChange={async (e) => { const value = e.target.value as ActionStatus; if (await setActionStatus(a.id, value)) toast.success(`Status updated to ${value}`, { description: a.title }); }}>
                         {STATUSES.map((s) => <option key={s}>{s}</option>)}
                       </select>
                     </td>

@@ -8,7 +8,7 @@ import { DemoBadge, PageHeader, Panel, SeverityBadge } from "@/components/ripple
 import { analyzeDecision } from "@/lib/ripple/engine";
 import { DEPARTMENTS } from "@/lib/ripple/org";
 
-export const Route = createFileRoute("/simulation")({
+export const Route = createFileRoute("/_authenticated/simulation")({
   head: () => ({
     meta: [
       { title: "What-If Simulation — Ripple OS" },

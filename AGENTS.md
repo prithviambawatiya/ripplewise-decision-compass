@@ -31,7 +31,9 @@ use the editor.
 
 ## Project rules
 - Impact analysis runs in the deterministic engine `src/lib/ripple/engine.ts` (no AI call) — keeps the hackathon demo reproducible offline; swap for a server function if a live model is added.
-- App state lives in `src/lib/ripple/store.tsx` (React context persisted to localStorage) — no backend is enabled yet.
+- Private workspace state uses authenticated server functions and TanStack Query in `src/lib/ripple/store.tsx`; never restore browser demo state into customer accounts, to preserve account isolation.
+- Keep app pages under the client-only `_authenticated` layout and use the single root-mounted account subscriber, to avoid SSR session loops and competing session listeners.
+- Workspace writes go through the owner-checked transactional `mutate_ripple` database function; clients cannot write audit events or grant roles, to prevent forged history and partial approvals.
 - The React Flow graph is lazy-loaded behind `<ClientOnly>` — it is browser-only.
 - `src/components/ui/chart.tsx` was removed — it is incompatible with Recharts v3; use Recharts directly.
 - Heavy client deps are listed in vite optimizeDeps.include — late discovery reloaded the preview with a duplicate React and crashed it.
