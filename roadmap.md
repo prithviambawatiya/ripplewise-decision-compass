@@ -1,5 +1,9 @@
-# Restore a working Ripple OS
-- [x] Fix the broken preview and verify all app pages load.
-- [x] Verify saved profiles and the authenticated decision-to-action workflow.
-- [x] Run the existing regression tests, inspect owner-only access policies, and verify signed-out access is blocked.
-- [x] Confirm remaining commercial launch limitations in LAUNCH_READINESS.md.
+# Commercial launch preparation
+- [ ] Add private organizational evidence and evidence-grounded AI analysis, preserving an explicit demo mode.
+- [ ] Add workspace data deletion and customer-facing analysis provenance.
+- [ ] Verify evidence isolation and the authenticated analysis-to-action flow.
+- [ ] Connect payments after seller country, pricing, and provider setup are supplied.
+- [ ] Add shared-team permissions and stakeholder delivery before offering a team product.
+- [ ] Publish approved legal policies after the owner supplies them.
+- [ ] Verify hosted sign-in and establish backup, support, and incident procedures.
+- [ ] Update launch readiness with verified results and remaining blockers.
