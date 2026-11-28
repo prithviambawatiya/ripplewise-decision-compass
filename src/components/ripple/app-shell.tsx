@@ -52,7 +52,7 @@ function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {NAV.map((item) => {
-                const active = item.url === "/" ? path === "/dashboard" : path.startsWith(item.url);
+                const active = path === item.url || path.startsWith(`${item.url}/`);
                 return (
                   <SidebarMenuButton key={item.url} asChild isActive={active} tooltip={item.title}
                     className="h-9 text-[13px] text-muted-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-foreground">

@@ -1,6 +1,5 @@
-# Backend integration
-- [ ] Create private account-owned decisions, actions, audit history, and user profiles.
-- [ ] Add sign-in, signup, recovery, sign-out, and protected app pages.
-- [ ] Replace browser-only storage with transactional Cloud persistence.
-- [ ] Verify authenticated workflows, isolation, and existing tests.
-- [ ] Record remaining commercial launch requirements (billing and live AI are not included).
+# Restore a working Ripple OS
+- [ ] Fix the broken preview and verify all app pages load.
+- [ ] Verify saved profiles and the authenticated decision-to-action workflow.
+- [ ] Run the existing regression tests and check account isolation.
+- [ ] Confirm remaining commercial launch limitations.
