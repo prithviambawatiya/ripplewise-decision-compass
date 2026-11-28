@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Impact analysis runs in the deterministic engine `src/lib/ripple/engine.ts` (no AI call) — keeps the hackathon demo reproducible offline; swap for a server function if a live model is added.
+- App state lives in `src/lib/ripple/store.tsx` (React context persisted to localStorage) — no backend is enabled yet.
+- The React Flow graph is lazy-loaded behind `<ClientOnly>` — it is browser-only.
+- `src/components/ui/chart.tsx` was removed — it is incompatible with Recharts v3; use Recharts directly.
