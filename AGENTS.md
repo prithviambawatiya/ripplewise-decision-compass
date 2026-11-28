@@ -34,3 +34,4 @@ use the editor.
 - App state lives in `src/lib/ripple/store.tsx` (React context persisted to localStorage) — no backend is enabled yet.
 - The React Flow graph is lazy-loaded behind `<ClientOnly>` — it is browser-only.
 - `src/components/ui/chart.tsx` was removed — it is incompatible with Recharts v3; use Recharts directly.
+- Heavy client deps are listed in vite optimizeDeps.include — late discovery reloaded the preview with a duplicate React and crashed it.
